@@ -6,6 +6,8 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+
 public class Drivetrain {
     //All of our motors:
     private DcMotor frontLeftMotor, frontRightMotor, backLeftMotor, backRightMotor;
@@ -51,7 +53,7 @@ public class Drivetrain {
         imu.resetYaw();
     }
 
-    public double getHeading(BNO055IMU.AngleUnit angleUnit) {
+    public double getHeading(AngleUnit angleUnit) {
         return imu.getRobotYawPitchRollAngles()
                 .getYaw();
     }
@@ -104,10 +106,10 @@ public class Drivetrain {
             double forward,
             double rotate,
             double right) {
-        double robotAngle = getHeading(BNO055IMU.AngleUnit.RADIANS);
+        double robotAngle = getHeading(AngleUnit.RADIANS);
         double theta = Math.atan2(forward, right);
         double r = Math.hypot(right, forward);
-        theta = BNO055IMU.AngleUnit.normalizeRadians
+        theta = AngleUnit.normalizeRadians(theta - robotAngle);
         double newForward =
                 r * Math.sin(theta);
         double newRight =
