@@ -107,5 +107,11 @@ public class Drivetrain {
         double robotAngle = getHeading(BNO055IMU.AngleUnit.RADIANS);
         double theta = Math.atan2(forward, right);
         double r = Math.hypot(right, forward);
+        theta = BNO055IMU.AngleUnit.normalizeRadians
+        double newForward =
+                r * Math.sin(theta);
+        double newRight =
+                r * Math.cos(theta);
+        driveRobotRelative(newForward, newRight, rotate);
     }
 }
